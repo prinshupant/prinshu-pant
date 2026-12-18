@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Full Stack Development? | PRINSHU PANT</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body><div id="site-nav"></div>
+<header class="page-head"><div class="container"><h1>What is Full Stack Development?</h1><p class="muted fs-5 col-lg-8">A full stack developer works on every layer of a web application: what users see, the logic behind it, and the data underneath.</p></div></header>
+<main class="container"><section class="reveal"><h2 class="h3 mb-4">The three layers</h2><div class="row g-4"><div class="col-md-6 col-lg-4"><div class="card-x"><i class="bi bi-window ico"></i><h4 class="h5 mt-2">Frontend (client)</h4><p class="muted mb-0">Everything in the browser: HTML for structure, CSS for style, JavaScript for behaviour. Frameworks like Bootstrap and React speed this up.</p></div></div><div class="col-md-6 col-lg-4"><div class="card-x"><i class="bi bi-hdd-network ico"></i><h4 class="h5 mt-2">Backend (server)</h4><p class="muted mb-0">Code that receives requests, applies rules (login, validation, prices) and sends responses. Common choices: Node.js, Python, PHP, Java.</p></div></div><div class="col-md-6 col-lg-4"><div class="card-x"><i class="bi bi-database ico"></i><h4 class="h5 mt-2">Database</h4><p class="muted mb-0">Where data lives permanently. SQL databases (MySQL, PostgreSQL) use tables; NoSQL databases (MongoDB) use documents.</p></div></div></div></section><section class="reveal"><h2 class="h3 mb-4">How they work together</h2><div class="row g-4"><div class="col-lg-6"><div class="step"><b>1. Request.</b> The user submits a form; JavaScript sends an HTTP request (e.g. POST /messages).</div><div class="step"><b>2. Processing.</b> The server checks the data is valid and applies business rules.</div><div class="step"><b>3. Storage.</b> The server saves or reads records in the database.</div><div class="step mb-0"><b>4. Response.</b> The server returns JSON or HTML and the browser updates the page.</div></div><div class="col-lg-6"><pre><code class="language-javascript">// Frontend: send data to the backend
+fetch(&quot;/api/messages&quot;, {
+  method: &quot;POST&quot;,
+  headers: {&quot;Content-Type&quot;: &quot;application/json&quot;},
+  body: JSON.stringify({ name: &quot;Sam&quot;, text: &quot;Hi!&quot; })
+})
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data));</code></pre></div></div></section><section class="reveal"><h2 class="h3 mb-4">Practical demonstration: follow a request through all three layers</h2><div class="demo"><div class="demo-title">Live simulation. The "server" and "database" run in your browser so you can see each step.</div>
+  <div class="row g-4"><div class="col-lg-5"><label class="form-label">Name</label><input id="fsName" class="form-control mb-2" placeholder="Your name"><label class="form-label">Message</label><input id="fsMsg" class="form-control mb-3" placeholder="Write something">
+  <button id="fsSend" class="btn btn-grad">Send to backend</button> <button id="fsClear" class="btn btn-ghost">Clear database</button>
+  <div class="log mt-3" id="fsLog">Waiting for a request...</div></div>
+  <div class="col-lg-7"><h3 class="h6">Database table: messages</h3><table class="tbl"><thead><tr><th>id</th><th>name</th><th>message</th></tr></thead><tbody id="fsRows"><tr><td colspan="3" class="muted">No rows yet</td></tr></tbody></table></div></div></div>
+  <p class="muted mt-3">What it demonstrates: the form is the <b>frontend</b>; <code>handleRequest()</code> is the <b>backend</b>, which validates input; the array is the <b>database</b>. Try sending an empty message to see validation reject it.</p></section><section class="reveal"><h2 class="h3 mb-4">Tools I would use</h2><div class="row g-4"><div class="col-md-6 col-lg-4"><div class="card-x"><i class="bi bi-git ico"></i><h4 class="h5 mt-2">Git &amp; GitHub</h4><p class="muted mb-0">Version control and teamwork.</p></div></div><div class="col-md-6 col-lg-4"><div class="card-x"><i class="bi bi-terminal ico"></i><h4 class="h5 mt-2">Node.js &amp; Express</h4><p class="muted mb-0">JavaScript on the server.</p></div></div><div class="col-md-6 col-lg-4"><div class="card-x"><i class="bi bi-shield-lock ico"></i><h4 class="h5 mt-2">Security basics</h4><p class="muted mb-0">Validation, hashing passwords, HTTPS.</p></div></div></div></section></main>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="js/main.js"></script><script src="js/demos.js"></script></body></html>
